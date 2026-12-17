@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<!-- Halaman informasi dan pemantauan antrean pasien. -->
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="assets/images/logo-icon.png" rel="icon" type="image/png"/>
+<title>
+   Klivia - Antrean
+  </title>
+</head>
+<body data-access="user">
+<header class="site-header"><a class="brand" href="index.html"><img alt="" class="brand-mark" src="assets/images/logo-icon.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik Esok</small></span></a><button aria-expanded="false" aria-label="Buka menu" class="nav-toggle" id="navToggle"><i class="bx bx-menu"></i></button>
+<nav aria-label="Navigasi utama" id="mainNav"><a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="pemesanan.html">Pemesanan</a><a href="antrean.html">Antrean</a></nav>
+<div class="header-actions" id="headerActions"></div>
+</header>
+<main class="queue-main">
+<section class="queue-hero">
+<div class="queue-hero-copy">
+<span class="chip">
+<i class="bx bx-time-five">
+</i>
+      Informasi Antrean
+     </span>
+<h1>
+      Nomor Antrean Anda
+     </h1>
+<p>
+      Pantau status antrean dan estimasi waktu tunggu Anda di Klivia.
+     </p>
+<a class="btn btn-sm" href="pemesanan.html">
+<i class="bx bx-calendar-plus">
+</i>
+      Buat Janji Temu
+     </a>
+</div>
+<div aria-hidden="true" class="queue-hero-art">
+<i class="bx bx-calendar-check">
+</i>
+<span>
+      KLIVIA
+     </span>
+</div>
+</section>
+<section aria-label="Ringkasan antrean" class="queue-summary">
+<article class="queue-current-card">
+<div class="section-kicker">
+<i class="bx bx-receipt">
+</i>
+      Nomor antrean terbaru
+     </div>
+<div aria-live="polite" id="ticket">
+</div>
+</article>
+<article class="queue-wait-card">
+<div class="section-kicker">
+<i class="bx bx-hourglass">
+</i>
+      Informasi antrean
+     </div>
+<div class="wait-number" id="waitingCount">
+      0
+     </div>
+<p>
+      Antrean Anda yang sedang menunggu
+     </p>
+<div class="wait-note">
+<i class="bx bx-info-circle">
+</i>
+      Estimasi dihitung dari antrean di depan Anda.
+     </div>
+</article>
+</section>
+<section class="queue-table-section">
+<div class="queue-table-heading">
+<div>
+<h2>
+       Daftar Antrean
+      </h2>
+<p>
+       Riwayat pemesanan milik akun Anda.
+      </p>
+</div>
+<button class="btn btn-light btn-sm" id="clearAll" type="button">
+<i class="bx bx-trash">
+</i>
+      Hapus riwayat saya
+     </button>
+</div>
+<div class="queue-table-wrap">
+<table class="queue-table">
+    <colgroup>
+        <col style="width:13%">
+        <col style="width:15%">
+        <col style="width:22%">
+        <col style="width:20%">
+        <col style="width:15%">
+        <col style="width:15%">
+    </colgroup>
+<thead>
+<tr>
+<th>
+         No. Antrean
+        </th>
+<th>
+         Nama Pasien
+        </th>
+<th>
+         Layanan
+        </th>
+<th>
+         Jadwal
+        </th>
+<th>
+         Status
+        </th>
+<th>
+         Aksi
+        </th>
+</tr>
+</thead>
+<tbody id="queueList">
+<tr>
+<td colspan="6">
+         Memuat data antrean...
+        </td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="queue-legend">
+<strong>
+      Status Antrean:
+     </strong>
+<span class="status-pill status-done">
+      Selesai
+     </span>
+<span class="status-pill status-serving">
+      Sedang Dilayani
+     </span>
+<span class="status-pill status-waiting">
+      Menunggu
+     </span>
+</div>
+<p class="queue-hint">
+<i class="bx bx-info-circle">
+</i>
+     Status antrean diperbarui oleh admin klinik. Anda hanya dapat membatalkan antrean yang masih berstatus Menunggu.
+    </p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="foot-brand"><img alt="" class="footer-logo" src="assets/images/logo-putih.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik Esok</small></span></div>
+<div><h2>Kontak Kami</h2><p><i class="bx bx-phone"></i> 0812-3456-7890</p><p><i class="bx bx-envelope"></i> kliviaa@gmail.com</p></div>
+<div><h2>Ikuti Kami</h2><p class="social"><span aria-label="Instagram" class="social-icon" role="img"><i class="bx bxl-instagram"></i></span><span aria-label="Facebook" class="social-icon" role="img"><i class="bx bxl-facebook-square"></i></span><span aria-label="YouTube" class="social-icon" role="img"><i class="bx bxl-youtube"></i></span><span aria-label="TikTok" class="social-icon" role="img"><i class="bx bxl-tiktok"></i></span></p></div>
+<div><h2>Informasi</h2><p>Website simulasi layanan dan antrean klinik.</p><p><a href="layanan.html">Lihat layanan</a></p></div>
+<p class="copy">© <span id="year">2026</span> KLIVIA. Seluruh hak cipta dilindungi.</p>
+</footer>
+<script src="js/script.js">
+</script>
+</body>
+</html>

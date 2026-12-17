@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<!-- Halaman daftar kategori dan layanan kesehatan. -->
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="assets/images/logo-icon.png" rel="icon" type="image/png"/>
+<title>
+   Klivia - Layanan
+  </title>
+</head>
+<body data-access="public">
+<header class="site-header"><a class="brand" href="index.html"><img alt="" class="brand-mark" src="assets/images/logo-icon.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik
+                    Esok</small></span></a><button aria-expanded="false" aria-label="Buka menu" class="nav-toggle" id="navToggle"><i class="bx bx-menu"></i></button>
+<nav aria-label="Navigasi utama" id="mainNav"><a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="pemesanan.html">Pemesanan</a><a href="antrean.html">Antrean</a>
+</nav>
+<div class="header-actions" id="headerActions"></div>
+</header>
+<main>
+<section class="page-title">
+<h1>
+     Daftar Layanan Kesehatan
+    </h1>
+<p>
+     Temukan layanan kesehatan terbaik untuk Anda di Klivia.
+    </p>
+</section>
+<div class="svc-toolbar">
+<div aria-label="Tampilan layanan" class="view-tabs" role="group">
+<button class="view-tab active" data-view="kategori" type="button">
+<i class="bx bx-grid-alt">
+</i>
+      Kategori Layanan
+     </button>
+<button class="view-tab" data-view="semua" type="button">
+<i class="bx bx-list-ul">
+</i>
+      Semua Layanan
+     </button>
+</div>
+<div class="search">
+<i class="bx bx-search">
+</i>
+<input aria-label="Cari layanan" id="searchInput" placeholder="Cari layanan yang Anda butuhkan..." type="search"/>
+</div>
+</div>
+<section aria-label="Kategori layanan" id="categoryView">
+<div class="cat-grid" id="categoryGrid">
+</div>
+</section>
+<section aria-label="Semua layanan" hidden="" id="allView">
+<div class="all-list" id="allList">
+</div>
+</section>
+<section aria-label="Detail kategori layanan" hidden="" id="detailView">
+</section>
+</main>
+<footer class="site-footer">
+<div class="foot-brand"><img alt="" class="footer-logo" src="assets/images/logo-putih.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik Esok</small></span></div>
+<div><h2>Kontak Kami</h2><p><i class="bx bx-phone"></i> 0812-3456-7890</p><p><i class="bx bx-envelope"></i> kliviaa@gmail.com</p></div>
+<div><h2>Ikuti Kami</h2><p class="social"><span aria-label="Instagram" class="social-icon" role="img"><i class="bx bxl-instagram"></i></span><span aria-label="Facebook" class="social-icon" role="img"><i class="bx bxl-facebook-square"></i></span><span aria-label="YouTube" class="social-icon" role="img"><i class="bx bxl-youtube"></i></span><span aria-label="TikTok" class="social-icon" role="img"><i class="bx bxl-tiktok"></i></span></p></div>
+<div><h2>Informasi</h2><p>Website simulasi layanan dan antrean klinik.</p><p><a href="layanan.html">Lihat layanan</a></p></div>
+<p class="copy">© <span id="year">2026</span> KLIVIA. Seluruh hak cipta dilindungi.</p>
+</footer>
+<script src="js/script.js">
+</script>
+</body>
+</html>

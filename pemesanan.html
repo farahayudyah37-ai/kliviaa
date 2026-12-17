@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<!-- Halaman pemesanan jadwal layanan kesehatan. -->
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="assets/images/logo-icon.png" rel="icon" type="image/png"/>
+<title>
+   Klivia - Pemesanan Janji Temu
+  </title>
+</head>
+<body data-access="user">
+<header class="site-header"><a class="brand" href="index.html"><img alt="" class="brand-mark" src="assets/images/logo-icon.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik
+                    Esok</small></span></a><button aria-expanded="false" aria-label="Buka menu" class="nav-toggle" id="navToggle"><i class="bx bx-menu"></i></button>
+<nav aria-label="Navigasi utama" id="mainNav"><a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="pemesanan.html">Pemesanan</a><a href="antrean.html">Antrean</a>
+</nav>
+<div class="header-actions" id="headerActions"></div>
+</header>
+<main>
+<section class="page-title">
+<h1>
+     Pemesanan Janji Temu
+    </h1>
+<p>
+     Isi formulir berikut untuk melakukan pemesanan jadwal kunjungan di Klivia.
+    </p>
+</section>
+<div class="booking-area">
+<!-- KOTAK BIRU -->
+<section class="book-card">
+<ol class="steps">
+<li class="on">
+<b>
+        1
+       </b>
+       Isi data
+      </li>
+<li>
+<b>
+        2
+       </b>
+       Selesai
+      </li>
+</ol>
+<form id="bookingForm" novalidate="">
+<!-- Nama dan Telepon -->
+<div class="field">
+<label for="nama">
+<i class="bx bxs-user">
+</i>
+        Nama Lengkap
+       </label>
+<input autocomplete="name" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" type="text"/>
+<small class="error" data-for="nama">
+</small>
+</div>
+<div class="field">
+<label for="telp">
+<i class="bx bxs-phone">
+</i>
+        Nomor Telepon
+       </label>
+<input autocomplete="tel" id="telp" inputmode="numeric" name="telp" placeholder="Contoh : 0812345678" type="tel"/>
+<small class="error" data-for="telp">
+</small>
+</div>
+<!-- Layanan dan Dokter -->
+<div class="field">
+<label for="layanan">
+<i class="bx bx-plus-medical">
+</i>
+        Pilih Layanan Kesehatan
+       </label>
+<select id="layanan" name="layanan">
+<option value="">
+         Pilih layanan kesehatan
+        </option>
+</select>
+<small class="error" data-for="layanan">
+</small>
+</div>
+<div class="field">
+<label for="dokter">
+<i class="bx bxs-user-badge">
+</i>
+        Pilih Dokter
+       </label>
+<select disabled="" id="dokter" name="dokter">
+<option value="">
+         Pilih dokter
+        </option>
+</select>
+<small class="error" data-for="dokter">
+</small>
+</div>
+<!-- Tanggal dan Waktu -->
+<div class="field">
+<label for="tanggal">
+<i class="bx bx-calendar">
+</i>
+        Tanggal Kunjungan
+       </label>
+<input id="tanggal" name="tanggal" type="date"/>
+<small class="error" data-for="tanggal">
+</small>
+</div>
+<div class="field">
+<label for="waktu">
+<i class="bx bx-time-five">
+</i>
+        Waktu Kunjungan
+       </label>
+<select id="waktu" name="waktu">
+<option value="">
+         Pilih waktu
+        </option>
+</select>
+<small class="error" data-for="waktu">
+</small>
+</div>
+<!-- Keluhan -->
+<div class="field full">
+<label for="keluhan">
+<i class="bx bxs-message-dots">
+</i>
+        Keluhan atau Tujuan Kunjungan
+       </label>
+<textarea id="keluhan" name="keluhan" placeholder="Jelaskan keluhan atau tujuan kunjungan Anda" rows="3"></textarea>
+<small class="error" data-for="keluhan">
+</small>
+</div>
+<!-- Tombol -->
+<div class="actions full">
+<a class="btn btn-light" href="layanan.html">
+<i class="bx bx-left-arrow-alt">
+</i>
+        Kembali
+       </a>
+<button class="btn" type="submit">
+        Lanjut ke konfirmasi
+        <i class="bx bx-right-arrow-alt">
+</i>
+</button>
+</div>
+</form>
+</section>
+<!-- GAMBAR DI LUAR KOTAK BIRU -->
+<div class="booking-illustration">
+<img alt="Ilustrasi Dokter dan Kalender" src="assets/images/dokter.png"/>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="foot-brand"><img alt="" class="footer-logo" src="assets/images/logo-putih.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik Esok</small></span></div>
+<div><h2>Kontak Kami</h2><p><i class="bx bx-phone"></i> 0812-3456-7890</p><p><i class="bx bx-envelope"></i> kliviaa@gmail.com</p></div>
+<div><h2>Ikuti Kami</h2><p class="social"><span aria-label="Instagram" class="social-icon" role="img"><i class="bx bxl-instagram"></i></span><span aria-label="Facebook" class="social-icon" role="img"><i class="bx bxl-facebook-square"></i></span><span aria-label="YouTube" class="social-icon" role="img"><i class="bx bxl-youtube"></i></span><span aria-label="TikTok" class="social-icon" role="img"><i class="bx bxl-tiktok"></i></span></p></div>
+<div><h2>Informasi</h2><p>Website simulasi layanan dan antrean klinik.</p><p><a href="layanan.html">Lihat layanan</a></p></div>
+<p class="copy">© <span id="year">2026</span> KLIVIA. Seluruh hak cipta dilindungi.</p>
+</footer>
+<script src="js/script.js">
+</script>
+</body>
+</html>

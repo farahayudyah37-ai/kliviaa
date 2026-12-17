@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<!-- Halaman admin untuk mengelola data dan aktivitas klinik. -->
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="assets/images/logo-icon.png" rel="icon" type="image/png"/>
+<title>
+   Klivia - Dashboard Admin
+  </title>
+</head>
+<body data-access="admin">
+<header class="site-header"><a class="brand" href="index.html"><img alt="" class="brand-mark" src="assets/images/logo-icon.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik Esok</small></span></a><button aria-expanded="false" aria-label="Buka menu" class="nav-toggle" id="navToggle"><i class="bx bx-menu"></i></button>
+<nav aria-label="Navigasi utama" id="mainNav"><a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="pemesanan.html">Pemesanan</a><a href="antrean.html">Antrean</a></nav>
+<div class="header-actions" id="headerActions"></div>
+</header>
+<main>
+<section class="page-title">
+<h1>
+     Dashboard Admin
+    </h1>
+<p>
+     Kelola antrean pasien, daftar layanan, dan akun pengguna Klivia.
+    </p>
+</section>
+<div id="adminApp">
+<div aria-label="Ringkasan" class="stats" id="stats">
+</div>
+<div aria-label="Menu admin" class="admin-tabs" role="tablist">
+<button aria-selected="true" class="admin-tab active" data-tab="antrean" role="tab" type="button">
+<i class="bx bx-list-check">
+</i>
+      Antrean
+     </button>
+<button aria-selected="false" class="admin-tab" data-tab="layanan" role="tab" type="button">
+<i class="bx bx-plus-medical">
+</i>
+      Layanan
+     </button>
+<button aria-selected="false" class="admin-tab" data-tab="pengguna" role="tab" type="button">
+<i class="bx bx-group">
+</i>
+      Pengguna
+     </button>
+</div>
+<section aria-label="Kelola antrean" class="admin-panel queue-table-section" id="panel-antrean">
+<div class="queue-table-heading">
+<div>
+<h2>
+        Kelola Antrean
+       </h2>
+<p id="qCount">
+        0 data
+       </p>
+</div>
+<div class="toolbar-btns">
+<button class="btn btn-sm" id="callNext" type="button">
+<i class="bx bx-bell">
+</i>
+        Panggil Berikutnya
+       </button>
+<button class="btn btn-light btn-sm" id="clearDone" type="button">
+<i class="bx bx-trash">
+</i>
+        Hapus yang selesai
+       </button>
+</div>
+</div>
+<div class="filters">
+<div class="search">
+<i class="bx bx-search">
+</i>
+<input aria-label="Cari antrean" id="qSearch" placeholder="Cari nama, nomor, layanan, dokter..." type="search"/>
+</div>
+<select aria-label="Filter status" id="qStatus">
+<option value="">
+        Semua status
+       </option>
+<option>
+        Menunggu
+       </option>
+<option>
+        Sedang Dilayani
+       </option>
+<option>
+        Selesai
+       </option>
+</select>
+<input aria-label="Filter tanggal" id="qDate" type="date"/>
+<button class="btn btn-light btn-sm" id="qReset" type="button">
+       Reset
+      </button>
+</div>
+<div class="queue-table-wrap">
+<table class="queue-table admin-table">
+<thead>
+<tr>
+<th>
+          No.
+         </th>
+<th>
+          Pasien
+         </th>
+<th>
+          Layanan &amp; Dokter
+         </th>
+<th>
+          Jadwal
+         </th>
+<th>
+          Keluhan
+         </th>
+<th>
+          Status
+         </th>
+<th>
+          Aksi
+         </th>
+</tr>
+</thead>
+<tbody id="adminQueue">
+</tbody>
+</table>
+</div>
+<p class="queue-hint">
+<i class="bx bx-info-circle">
+</i>
+      "Panggil Berikutnya" mengubah antrean Menunggu yang jadwalnya paling awal menjadi Sedang Dilayani.
+     </p>
+</section>
+<section aria-label="Kelola layanan" class="admin-panel queue-table-section" hidden="" id="panel-layanan">
+<div class="queue-table-heading">
+<div>
+<h2>
+        Kelola Layanan
+       </h2>
+<p id="svcCount">
+        0 layanan
+       </p>
+</div>
+<div class="toolbar-btns">
+<button class="btn btn-sm" id="addService" type="button">
+<i class="bx bx-plus">
+</i>
+        Tambah Layanan
+       </button>
+<button class="btn btn-light btn-sm" id="resetServices" type="button">
+<i class="bx bx-reset">
+</i>
+        Data bawaan
+       </button>
+</div>
+</div>
+<div class="queue-table-wrap">
+<table class="queue-table">
+<thead>
+<tr>
+<th>
+          Layanan
+         </th>
+<th>
+          Kategori
+         </th>
+<th>
+          Biaya
+         </th>
+<th>
+          Durasi
+         </th>
+<th>
+          Aksi
+         </th>
+</tr>
+</thead>
+<tbody id="adminServices">
+</tbody>
+</table>
+</div>
+</section>
+<section aria-label="Kelola pengguna" class="admin-panel queue-table-section" hidden="" id="panel-pengguna">
+<div class="queue-table-heading">
+<div>
+<h2>
+        Akun Pengguna
+       </h2>
+<p id="userCount">
+        0 pengguna
+       </p>
+</div>
+</div>
+<div class="queue-table-wrap">
+<table class="queue-table">
+<thead>
+<tr>
+<th>
+          Nama
+         </th>
+<th>
+          Username
+         </th>
+<th>
+          Telepon
+         </th>
+<th>
+          Jumlah Janji
+         </th>
+<th>
+          Terdaftar
+         </th>
+<th>
+          Aksi
+         </th>
+</tr>
+</thead>
+<tbody id="adminUsers">
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<dialog aria-labelledby="svcTitle" id="svcDialog">
+<div class="dialog-body">
+<h2 id="svcTitle">
+      Tambah Layanan
+     </h2>
+<form id="svcForm" novalidate="">
+<input name="svcId" type="hidden"/>
+<div class="field full">
+<label for="svcNama">
+<i class="bx bx-plus-medical">
+</i>
+        Nama Layanan
+       </label>
+<input id="svcNama" maxlength="60" name="nama" placeholder="Contoh: Pemeriksaan Mata" type="text"/>
+<small class="error" data-for="nama">
+</small>
+</div>
+<div class="field">
+<label for="svcKat">
+<i class="bx bx-grid-alt">
+</i>
+        Kategori
+       </label>
+<select id="svcKat" name="kategori">
+<option value="">
+         Pilih kategori
+        </option>
+</select>
+<small class="error" data-for="kategori">
+</small>
+</div>
+<div class="field">
+<label for="svcSub">
+<i class="bx bx-label">
+</i>
+        Keterangan Singkat
+       </label>
+<input id="svcSub" maxlength="40" name="sub" placeholder="Contoh: Cek kesehatan mata" type="text"/>
+</div>
+<div class="field">
+<label for="svcHarga">
+<i class="bx bxs-purchase-tag">
+</i>
+        Biaya (Rp)
+       </label>
+<input id="svcHarga" inputmode="numeric" min="1000" name="harga" placeholder="75000" step="1000" type="number"/>
+<small class="error" data-for="harga">
+</small>
+</div>
+<div class="field">
+<label for="svcDurasi">
+<i class="bx bx-time-five">
+</i>
+        Durasi (menit)
+       </label>
+<input id="svcDurasi" inputmode="numeric" max="240" min="5" name="durasi" placeholder="30" type="number"/>
+<small class="error" data-for="durasi">
+</small>
+</div>
+<div class="field full">
+<label for="svcDesc">
+<i class="bx bxs-message-dots">
+</i>
+        Deskripsi
+       </label>
+<textarea id="svcDesc" name="desc" placeholder="Jelaskan layanan ini" rows="3"></textarea>
+<small class="error" data-for="desc">
+</small>
+</div>
+<label class="check full">
+<input name="populer" type="checkbox"/>
+       Tandai sebagai layanan populer
+      </label>
+<div class="actions full">
+<button class="btn btn-light" id="svcCancel" type="button">
+        Batal
+       </button>
+<button class="btn" type="submit">
+<i class="bx bx-save">
+</i>
+        Simpan
+       </button>
+</div>
+</form>
+</div>
+</dialog>
+</main>
+<footer class="site-footer">
+<div class="foot-brand"><img alt="" class="footer-logo" src="assets/images/logo-putih.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik Esok</small></span></div>
+<div><h2>Kontak Kami</h2><p><i class="bx bx-phone"></i> 0812-3456-7890</p><p><i class="bx bx-envelope"></i> kliviaa@gmail.com</p></div>
+<div><h2>Ikuti Kami</h2><p class="social"><span aria-label="Instagram" class="social-icon" role="img"><i class="bx bxl-instagram"></i></span><span aria-label="Facebook" class="social-icon" role="img"><i class="bx bxl-facebook-square"></i></span><span aria-label="YouTube" class="social-icon" role="img"><i class="bx bxl-youtube"></i></span><span aria-label="TikTok" class="social-icon" role="img"><i class="bx bxl-tiktok"></i></span></p></div>
+<div><h2>Informasi</h2><p>Website simulasi layanan dan antrean klinik.</p><p><a href="layanan.html">Lihat layanan</a></p></div>
+<p class="copy">© <span id="year">2026</span> KLIVIA. Seluruh hak cipta dilindungi.</p>
+</footer>
+<script src="js/script.js">
+</script>
+</body>
+</html>

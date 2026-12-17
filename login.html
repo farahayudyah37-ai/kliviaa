@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<!-- Halaman masuk dan pendaftaran pengguna. -->
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="assets/images/logo-icon.png" rel="icon" type="image/png"/>
+<title>
+   Klivia - Masuk
+  </title>
+</head>
+<body data-access="guest">
+<header class="site-header"><a class="brand" href="index.html"><img alt="" class="brand-mark" src="assets/images/logo-icon.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik Esok</small></span></a><button aria-expanded="false" aria-label="Buka menu" class="nav-toggle" id="navToggle"><i class="bx bx-menu"></i></button>
+<nav aria-label="Navigasi utama" id="mainNav"><a href="index.html">Beranda</a><a href="layanan.html">Layanan</a><a href="pemesanan.html">Pemesanan</a><a href="antrean.html">Antrean</a></nav>
+<div class="header-actions" id="headerActions"></div>
+</header>
+<main>
+<section class="page-title">
+<h1>
+     Masuk ke Klivia
+    </h1>
+<p>
+     Masuk untuk membuat janji temu dan memantau antrean Anda, atau masuk sebagai admin untuk mengelola klinik.
+    </p>
+</section>
+<section class="auth-wrap">
+<div class="auth-card">
+<div aria-label="Masuk atau daftar" class="auth-tabs" role="tablist">
+<button aria-selected="true" class="auth-tab active" data-form="login" role="tab" type="button">
+<i class="bx bx-log-in">
+</i>
+       Masuk
+      </button>
+<button aria-selected="false" class="auth-tab" data-form="register" role="tab" type="button">
+<i class="bx bx-user-plus">
+</i>
+       Daftar Pengguna
+      </button>
+</div>
+<form id="loginForm" novalidate="">
+<p class="form-note full" hidden="" id="nextNote">
+<i class="bx bx-info-circle">
+</i>
+       Silakan masuk terlebih dahulu untuk melanjutkan.
+      </p>
+<p class="form-alert full" id="loginAlert" role="alert">
+</p>
+<div class="field full">
+<label for="loginUser">
+<i class="bx bxs-user">
+</i>
+        Username
+       </label>
+<input autocomplete="username" id="loginUser" name="username" placeholder="Masukkan username" type="text"/>
+</div>
+<div class="field full">
+<label for="loginPass">
+<i class="bx bxs-lock-alt">
+</i>
+        Kata Sandi
+       </label>
+<input autocomplete="current-password" id="loginPass" name="password" placeholder="Masukkan kata sandi" type="password"/>
+</div>
+<div class="actions full">
+<button class="btn btn-block" type="submit">
+<i class="bx bx-log-in">
+</i>
+        Masuk
+       </button>
+</div>
+<p class="switch-note full">
+       Belum punya akun?
+       <button class="link-btn" data-go="register" type="button">
+        Daftar sekarang
+       </button>
+</p>
+<p class="demo-note full">
+<i class="bx bx-info-circle">
+</i>
+       Akun admin demo: username
+       <b>
+        admin
+       </b>
+       , kata sandi
+       <b>
+        admin123
+       </b>
+       .
+      </p>
+</form>
+<form hidden="" id="registerForm" novalidate="">
+<div class="field full">
+<label for="regNama">
+<i class="bx bxs-user">
+</i>
+        Nama Lengkap
+       </label>
+<input autocomplete="name" id="regNama" name="nama" placeholder="Masukkan nama lengkap Anda" type="text"/>
+<small class="error" data-for="nama">
+</small>
+</div>
+<div class="field full">
+<label for="regUser">
+<i class="bx bxs-id-card">
+</i>
+        Username
+       </label>
+<input autocomplete="username" id="regUser" name="username" placeholder="Contoh: budi_01" type="text"/>
+<small class="error" data-for="username">
+</small>
+</div>
+<div class="field full">
+<label for="regTelp">
+<i class="bx bxs-phone">
+</i>
+        Nomor Telepon
+       </label>
+<input autocomplete="tel" id="regTelp" inputmode="numeric" name="telp" placeholder="Contoh: 0812345678" type="tel"/>
+<small class="error" data-for="telp">
+</small>
+</div>
+<div class="field">
+<label for="regPass">
+<i class="bx bxs-lock-alt">
+</i>
+        Kata Sandi
+       </label>
+<input autocomplete="new-password" id="regPass" name="password" placeholder="Minimal 6 karakter" type="password"/>
+<small class="error" data-for="password">
+</small>
+</div>
+<div class="field">
+<label for="regPass2">
+<i class="bx bxs-lock">
+</i>
+        Ulangi Kata Sandi
+       </label>
+<input autocomplete="new-password" id="regPass2" name="konfirmasi" placeholder="Ulangi kata sandi" type="password"/>
+<small class="error" data-for="konfirmasi">
+</small>
+</div>
+<div class="actions full">
+<button class="btn btn-block" type="submit">
+<i class="bx bx-user-plus">
+</i>
+        Daftar &amp; Masuk
+       </button>
+</div>
+<p class="switch-note full">
+       Sudah punya akun?
+       <button class="link-btn" data-go="login" type="button">
+        Masuk di sini
+       </button>
+</p>
+</form>
+</div>
+<div class="auth-art">
+<img alt="Logo Klivia" class="logo-klivia" src="assets/images/klivia.png"/>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="foot-brand"><img alt="" class="footer-logo" src="assets/images/logo-putih.png"/><span>KLIVIA<small>Sehat Hari Ini, Lebih Baik Esok</small></span></div>
+<div><h2>Kontak Kami</h2><p><i class="bx bx-phone"></i> 0812-3456-7890</p><p><i class="bx bx-envelope"></i> kliviaa@gmail.com</p></div>
+<div><h2>Ikuti Kami</h2><p class="social"><span aria-label="Instagram" class="social-icon" role="img"><i class="bx bxl-instagram"></i></span><span aria-label="Facebook" class="social-icon" role="img"><i class="bx bxl-facebook-square"></i></span><span aria-label="YouTube" class="social-icon" role="img"><i class="bx bxl-youtube"></i></span><span aria-label="TikTok" class="social-icon" role="img"><i class="bx bxl-tiktok"></i></span></p></div>
+<div><h2>Informasi</h2><p>Website simulasi layanan dan antrean klinik.</p><p><a href="layanan.html">Lihat layanan</a></p></div>
+<p class="copy">© <span id="year">2026</span> KLIVIA. Seluruh hak cipta dilindungi.</p>
+</footer>
+<script src="js/script.js">
+</script>
+</body>
+</html>
